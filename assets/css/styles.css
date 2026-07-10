@@ -817,20 +817,60 @@ footer .brand-logo {
 [data-theme="dark"] .border-white {
   border-color: var(--color-border) !important;
 }
-[data-theme="dark"] .navbar-toggler-icon {
-  filter: invert(1) grayscale(1) brightness(2);
+.navbar-toggler {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
+
 [data-theme="dark"] .navbar-toggler {
   border-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--color-text) !important;
 }
 
 .navbar-toggler-icon {
-  transition: transform 0.3s ease, background-image 0.3s ease;
+  background-image: none !important;
+  position: relative;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor !important;
+  display: inline-block;
+  vertical-align: middle;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor !important;
+  left: 0;
+  transition: transform 0.3s ease, top 0.3s ease, bottom 0.3s ease;
+}
+
+.navbar-toggler-icon::before {
+  top: -6px;
+}
+
+.navbar-toggler-icon::after {
+  bottom: -6px;
 }
 
 .navbar-toggler:not(.collapsed) .navbar-toggler-icon {
-  transform: rotate(90deg);
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23112d1d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 2l12 12M14 2L2 14'/%3e%3c/svg%3e") !important;
+  background-color: transparent !important;
+  transform: none !important;
+}
+
+.navbar-toggler:not(.collapsed) .navbar-toggler-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.navbar-toggler:not(.collapsed) .navbar-toggler-icon::after {
+  bottom: 0;
+  transform: rotate(-45deg);
 }
 [data-theme="dark"] .form-select {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f5f0e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
@@ -928,8 +968,12 @@ body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) .navbar-brand {
 body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) .navbar-brand span {
   color: var(--color-secondary) !important;
 }
+body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) .navbar-toggler {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
 body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) .navbar-toggler-icon {
-  filter: invert(1) brightness(2) !important;
+  filter: none !important;
 }
 body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) #theme-toggle i,
 body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) #rtl-toggle i {
@@ -948,3 +992,251 @@ body:has(.fullscreen-hero) .premium-navbar:not(.scrolled) #rtl-toggle i {
 footer a, footer p {
   word-break: break-word;
 }
+
+/* ==========================================================================
+   PARTNER PORTAL (GLASSMORPHISM STYLE)
+   ========================================================================== */
+.portal-body {
+  min-height: 100vh;
+  position: relative;
+  background-image: url('../images/portal_bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  font-family: var(--font-family);
+}
+
+.portal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(10, 25, 17, 0.65) 0%, rgba(5, 12, 8, 0.85) 100%);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.portal-controls {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+.portal-controls .btn-control {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.portal-controls .btn-control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.portal-content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 1.5rem;
+  z-index: 2;
+  animation: portal-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.glass-portal-card {
+  background: rgba(15, 28, 20, 0.6);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2.5rem 2.2rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.glass-portal-card .brand-logo {
+  height: 2.5rem;
+  filter: drop-shadow(0 0 8px rgba(76, 166, 107, 0.4));
+}
+
+.portal-title {
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.portal-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.portal-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.45rem;
+}
+
+.glass-portal-card .form-control {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ffffff !important;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.glass-portal-card .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-portal-card .form-control:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(76, 166, 107, 0.25);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  z-index: 5;
+}
+
+.password-toggle-icon:hover {
+  color: #ffffff;
+}
+
+.portal-checkbox-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.portal-link {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: filter 0.2s ease;
+}
+
+.portal-link:hover {
+  filter: brightness(1.2);
+  text-decoration: underline;
+}
+
+.btn-portal-primary {
+  background: var(--color-secondary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.75rem;
+  width: 100%;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(76, 166, 107, 0.3);
+}
+
+.btn-portal-primary:hover {
+  background: #3fa160;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(76, 166, 107, 0.4);
+}
+
+.portal-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  margin: 1.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.portal-divider::before,
+.portal-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.portal-divider:not(:empty)::before {
+  margin-right: .75em;
+}
+
+.portal-divider:not(:empty)::after {
+  margin-left: .75em;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.btn-portal-social {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #ffffff;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  transition: var(--transition-fast);
+}
+
+.btn-portal-social:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.portal-footer-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes portal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
